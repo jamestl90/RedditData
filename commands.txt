@@ -1,0 +1,13 @@
+For Insomnia:
+
+curl -X POST https://www.reddit.com/api/v1/access_token \
+  -u CLIENT_ID:SECRET_ID \
+  -H "User-Agent: myscript/0.1 by u/YOUR_REDDIT_USERNAME" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  --data-urlencode "grant_type=password" \
+  --data-urlencode "username=YOUR_REDDIT_USERNAME" \
+  --data-urlencode "password=YOUR_REDDIT_PASSWORD"
+
+For Command Prompt:
+
+curl -X POST https://www.reddit.com/api/v1/access_token -u "CLIENT_ID:SECRET_ID" -H "User-Agent: myscript/0.1 by u/YOUR_REDDIT_USERNAME" -H "Content-Type: application/x-www-form-urlencoded" --data-urlencode "grant_type=password" --data-urlencode "username=YOUR_REDDIT_USERNAME" --data-urlencode "password=YOUR_REDDIT_PASSWORD"

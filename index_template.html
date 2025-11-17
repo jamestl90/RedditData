@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issues and Solutions</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .card p {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .card .solutions {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #777;
+        }
+
+        .card .solutions span {
+            display: block;
+            margin: 5px 0;
+        }
+
+        .count {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #007bff;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="cards-container">
+        <!-- Cards will be displayed here -->
+    </div>
+
+    <script>
+        async function fetchData() {
+            // Fetch the JSON data from the prompt_output.txt file
+            const data_to_replace = [];
+   
+            // Get the container element to display the cards
+            const container = document.getElementById('cards-container');
+
+            // Loop through the data and create a card for each item
+            data.forEach(issue => {
+                // Create a new card element
+                const card = document.createElement('div');
+                card.classList.add('card');
+
+                // Add title
+                const title = document.createElement('h3');
+                title.textContent = issue.issue;
+                card.appendChild(title);
+
+                // Add description
+                const description = document.createElement('p');
+                description.textContent = issue.description;
+                card.appendChild(description);
+
+                // Add solutions
+                const solutions = document.createElement('div');
+                solutions.classList.add('solutions');
+                solutions.innerHTML = `
+                    <span><strong>Digital Solution:</strong> ${issue['digital-solution']}</span>
+                    <span><strong>Physical Solution:</strong> ${issue['physical-solution']}</span>
+                `;
+                card.appendChild(solutions);
+
+                // Add count
+                const count = document.createElement('div');
+                count.classList.add('count');
+                count.textContent = `Count: ${issue.count}`;
+                card.appendChild(count);
+
+                // Append the card to the container
+                container.appendChild(card);
+            });
+        }
+
+        // Fetch and display the data when the page loads
+        window.onload = fetchData;
+    </script>
+
+</body>
+</html>

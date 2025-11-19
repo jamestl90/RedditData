@@ -35,7 +35,8 @@ This is a script I created to gain insights into various subreddits. This is for
    Replace `PASTE_YOUR_REDDIT_USER_NAME_HERE` with your reddit username <br>
    Replace `PASTE_YOUR_ACCESS_TOKEN_HERE` with the access token from step 2 <br>
    Replace `PASTE_OPENAI_API_KEY_HERE` with your openAI API Key <br>
-4. Run the script: py get_data.py <br>
+4. Run the script: py get_data.py guitar <br>
+   I used the subreddit `guitar` as an example
 
 <h2>Result</h2>
 
